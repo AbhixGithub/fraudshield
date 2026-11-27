@@ -1,0 +1,12 @@
+.env
+instance/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+ml/train_log.txt
+notebooks/.ipynb_checkpoints/
+*.sqlite3
+*.db
+.DS_Store

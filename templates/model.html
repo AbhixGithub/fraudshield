@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="model-hero">
+  <div>
+    <span class="badge" style="background:rgba(165,180,252,.15);color:#c7d2fe;border:1px solid rgba(165,180,252,.3)">
+      <i class="bi bi-cpu"></i> Deployed model
+    </span>
+    <h2 id="heroName">Loading model…</h2>
+    <p id="heroSub">Offline evaluation on the held-out PaySim test split</p>
+  </div>
+  <div class="hero-metrics">
+    <div class="hero-metric"><div class="val" id="heroRecall">—</div><div class="lbl">Recall</div></div>
+    <div class="hero-metric"><div class="val" id="heroPrecision">—</div><div class="lbl">Precision</div></div>
+    <div class="hero-metric"><div class="val" id="heroPrauc">—</div><div class="lbl">PR-AUC</div></div>
+  </div>
+</div>
+
+<div class="demo-banner">
+  <i class="bi bi-info-circle-fill"></i>
+  <div><b>Research dataset.</b> Metrics come from PaySim, a synthetic mobile-money simulator. They demonstrate the pipeline and should not be read as production fraud performance. See limitations below.</div>
+</div>
+
+<div class="grid grid-8-4 mb-16">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Test-set performance</div><div class="card-sub">Threshold selected on validation F2, reported on unseen test data</div></div>
+      <span class="badge badge-review" id="thresholdBadge">—</span>
+    </div>
+    <div class="card-body">
+      <div class="metric-grid mb-16">
+        <div class="metric-tile"><div class="v" id="mAccuracy">—</div><div class="l">Accuracy</div></div>
+        <div class="metric-tile"><div class="v" id="mPrecision">—</div><div class="l">Precision</div></div>
+        <div class="metric-tile"><div class="v" id="mRecall">—</div><div class="l">Recall</div></div>
+        <div class="metric-tile"><div class="v" id="mF1">—</div><div class="l">F1 score</div></div>
+        <div class="metric-tile"><div class="v" id="mF2">—</div><div class="l">F2 score</div></div>
+        <div class="metric-tile"><div class="v" id="mRoc">—</div><div class="l">ROC-AUC</div></div>
+        <div class="metric-tile"><div class="v" id="mPrauc">—</div><div class="l">PR-AUC</div></div>
+        <div class="metric-tile"><div class="v" id="mBrier">—</div><div class="l">Brier score</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-head"><h3>Confusion matrix</h3><span class="tiny text-muted" id="cmSupport">—</span></div>
+      <div class="grid grid-2" style="gap:10px">
+        <div class="meta-box" style="background:var(--success-soft);border-color:#a7f3d0">
+          <div class="meta-label">True negatives</div>
+          <div class="meta-value" id="cmTn" style="font-size:20px">—</div>
+          <div class="tiny text-muted">Genuine payments correctly approved</div>
+        </div>
+        <div class="meta-box" style="background:var(--danger-soft);border-color:#fecdd3">
+          <div class="meta-label">False positives</div>
+          <div class="meta-value" id="cmFp" style="font-size:20px">—</div>
+          <div class="tiny text-muted">Genuine payments flagged for review</div>
+        </div>
+        <div class="meta-box" style="background:var(--danger-soft);border-color:#fecdd3">
+          <div class="meta-label">False negatives</div>
+          <div class="meta-value" id="cmFn" style="font-size:20px">—</div>
+          <div class="tiny text-muted">Frauds missed by the model</div>
+        </div>
+        <div class="meta-box" style="background:var(--success-soft);border-color:#a7f3d0">
+          <div class="meta-label">True positives</div>
+          <div class="meta-value" id="cmTp" style="font-size:20px">—</div>
+          <div class="tiny text-muted">Frauds correctly detected</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex" style="flex-direction:column;gap:16px">
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Deployment</div><div class="card-sub">Active artifact details</div></div></div>
+      <div class="card-body">
+        <div class="env-grid">
+          <span>Version</span><b id="depVersion">—</b>
+          <span>Trained at</span><b id="depTrained">—</b>
+          <span>Threshold</span><b id="depThreshold">—</b>
+          <span>Training time</span><b id="depTime">—</b>
+          <span>Features</span><b id="depFeatures">—</b>
+          <span>Test rows</span><b id="depRows">—</b>
+        </div>
+        <div class="disclaimer mt-3"><i class="bi bi-info-circle-fill"></i><div>Model predictions are unconfirmed risk signals. Analysts confirm or clear every fraud alert.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Dataset</div><div class="card-sub">PaySim mobile money simulator</div></div></div>
+      <div class="card-body">
+        <div class="env-grid">
+          <span>Source rows</span><b id="dsRows">—</b>
+          <span>Source frauds</span><b id="dsFrauds">—</b>
+          <span>Natural rate</span><b id="dsRate">—</b>
+          <span>Curated sample</span><b id="dsSample">—</b>
+          <span>Train rows</span><b id="dsTrain">—</b>
+          <span>Test rows</span><b id="dsTest">—</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-16">
+  <div class="card-header">
+    <div><div class="card-title">Algorithm comparison</div><div class="card-sub">Same train/test split · threshold tuned per model on validation F2</div></div>
+  </div>
+  <div class="table-responsive" style="margin-top:12px">
+    <table class="table compare-table">
+      <thead>
+        <tr><th>Model</th><th>Threshold</th><th>Precision</th><th>Recall</th><th>F1</th><th>F2</th><th>ROC-AUC</th><th>PR-AUC</th><th>Brier</th><th>FP / FN</th></tr>
+      </thead>
+      <tbody id="comparisonBody">
+        <tr><td colspan="10"><div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Loading comparison…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid grid-8-4 mb-16">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Feature importance</div><div class="card-sub">Gain-based importance from the deployed pipeline</div></div></div>
+    <div class="card-body">
+      <div id="importanceList" class="d-flex" style="flex-direction:column;gap:10px">
+        <div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Loading…</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Limitations</div><div class="card-sub">Read before interpreting metrics</div></div></div>
+    <div class="card-body">
+      <ul class="limitation-list" id="limitationList">
+        <li>Loading limitations…</li>
+      </ul>
+      <div class="divider"></div>
+      <div class="tiny text-muted" id="envInfo" style="line-height:1.7"></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-2 mb-16">
+  <div class="card plot-card">
+    <div class="card-header"><div><div class="card-title">ROC and precision-recall curves</div><div class="card-sub">All candidate models</div></div></div>
+    <div class="card-body"><img id="plotRoc" alt="ROC and PR curves" loading="lazy"></div>
+  </div>
+  <div class="card plot-card">
+    <div class="card-header"><div><div class="card-title">Model comparison</div><div class="card-sub">Precision, recall and F1 by algorithm</div></div></div>
+    <div class="card-body"><img id="plotComparison" alt="Model comparison" loading="lazy"></div>
+  </div>
+  <div class="card plot-card">
+    <div class="card-header"><div><div class="card-title">Confusion matrices</div><div class="card-sub">Test split at tuned thresholds</div></div></div>
+    <div class="card-body"><img id="plotConfusion" alt="Confusion matrices" loading="lazy"></div>
+  </div>
+  <div class="card plot-card">
+    <div class="card-header"><div><div class="card-title">Threshold analysis</div><div class="card-sub">Precision and recall versus decision threshold</div></div></div>
+    <div class="card-body"><img id="plotThreshold" alt="Threshold analysis" loading="lazy"></div>
+  </div>
+  <div class="card plot-card">
+    <div class="card-header"><div><div class="card-title">Feature importance</div><div class="card-sub">Top engineered features</div></div></div>
+    <div class="card-body"><img id="plotImportance" alt="Feature importance" loading="lazy"></div>
+  </div>
+  <div class="card plot-card">
+    <div class="card-header"><div><div class="card-title">Calibration</div><div class="card-sub">Predicted probability versus observed fraud rate</div></div></div>
+    <div class="card-body"><img id="plotCalibration" alt="Calibration curve" loading="lazy"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div><div class="card-title">Evaluation history</div><div class="card-sub">Model evaluations recorded in the database</div></div>
+  </div>
+  <div class="table-responsive" style="margin-top:12px">
+    <table class="table">
+      <thead><tr><th>Model</th><th>Version</th><th>Status</th><th>Trained at</th><th>Rows</th><th>Frauds</th><th>PR-AUC</th><th>Recall</th><th>Precision</th></tr></thead>
+      <tbody id="historyBody">
+        <tr><td colspan="9"><div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Loading history…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/model.js') }}"></script>
+{% endblock %}

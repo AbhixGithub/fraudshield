@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Scored in last 24h</span><span class="kpi-icon"><i class="bi bi-activity"></i></span></div>
+    <div class="kpi-value" id="live24h">—</div>
+    <div class="kpi-foot"><span id="live24hFraud" class="text-danger fw-700">—</span><span>flagged as fraud</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Open alerts</span><span class="kpi-icon red"><i class="bi bi-bell"></i></span></div>
+    <div class="kpi-value" id="liveAlerts">—</div>
+    <div class="kpi-foot"><span id="liveCritical" class="text-danger fw-700">—</span><span>critical severity</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Average risk score</span><span class="kpi-icon amber"><i class="bi bi-speedometer2"></i></span></div>
+    <div class="kpi-value" id="liveRisk">—</div>
+    <div class="kpi-foot">Across all scored payments</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Stream status</span><span class="kpi-icon green"><i class="bi bi-broadcast"></i></span></div>
+    <div class="kpi-value" style="font-size:20px" id="streamStatus"><span class="live-pill"><span class="live-dot"></span> Live</span></div>
+    <div class="kpi-foot">Polling every 5 seconds · <span id="lastSync">—</span></div>
+  </div>
+</div>
+
+<div class="grid grid-8-4">
+  <div class="card d-flex flex-column">
+    <div class="card-header" style="padding-bottom:14px">
+      <div>
+        <div class="card-title d-flex align-center gap-8">Live payment stream <span class="live-pill"><span class="live-dot"></span> Live</span></div>
+        <div class="card-sub">Newest scored transactions, refreshed automatically</div>
+      </div>
+      <div class="d-flex gap-8 flex-wrap">
+        <button class="btn btn-sm btn-outline" id="pauseBtn"><i class="bi bi-pause-fill"></i> Pause</button>
+        <button class="btn btn-sm btn-primary" id="replayBtn"><i class="bi bi-play-fill"></i> Replay PaySim</button>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-8" style="padding:12px 22px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:#fbfcfe">
+      <div class="segmented" id="feedFilter">
+        <button type="button" data-filter="all" class="active">All activity</button>
+        <button type="button" data-filter="fraud">Fraud only</button>
+      </div>
+      <div class="tiny text-muted"><i class="bi bi-info-circle"></i> Demo replays use genuine PaySim holdout rows</div>
+    </div>
+    <div class="feed" id="feed">
+      <div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Connecting to stream…</div>
+    </div>
+  </div>
+
+  <div class="d-flex" style="flex-direction:column;gap:16px">
+    <div class="card">
+      <div class="card-header">
+        <div><div class="card-title">Priority alerts</div><div class="card-sub">Latest unresolved cases</div></div>
+        <a class="card-link" href="{{ url_for('pages.alerts') }}">Queue</a>
+      </div>
+      <div class="alert-list" id="monitorAlerts">
+        <div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Loading…</div>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <div class="d-flex align-center gap-10 mb-2">
+        <div class="kpi-icon" style="width:38px;height:38px"><i class="bi bi-cpu"></i></div>
+        <div><div class="fw-700">How scoring works</div><div class="tiny text-muted">Model + rules, one request</div></div>
+      </div>
+      <div class="small text-muted" style="line-height:1.7">
+        1. Payload validated and mapped to the training schema.<br>
+        2. XGBoost returns a fraud probability.<br>
+        3. Rules add context (velocity, balance gaps).<br>
+        4. Prediction, reasons and alert are stored atomically.
+      </div>
+      <div class="disclaimer mt-3"><i class="bi bi-info-circle-fill"></i><div>Replay rows are marked <b>demo</b> and never mixed with real customer records in production use.</div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script>
+{% endblock %}

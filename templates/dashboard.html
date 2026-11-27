@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="demo-banner hidden" id="demoBanner">
+  <i class="bi bi-info-circle-fill"></i>
+  <div><b>Demo dataset.</b> <span id="demoBannerText">This dashboard contains a fraud-enriched sample of PaySim holdout transactions.</span> Metrics illustrate the system, not production fraud rates.</div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Total transactions</span><span class="kpi-icon"><i class="bi bi-receipt"></i></span></div>
+    <div class="kpi-value" id="kpiTotal">—</div>
+    <div class="kpi-foot"><span class="trend neutral" id="kpiGrowth">—</span><span>vs prior 7 days</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Genuine payments</span><span class="kpi-icon green"><i class="bi bi-check2-circle"></i></span></div>
+    <div class="kpi-value" id="kpiGenuine">—</div>
+    <div class="kpi-foot"><span id="kpiGenuineRate">—</span><span>of scored volume</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Predicted fraud</span><span class="kpi-icon red"><i class="bi bi-shield-exclamation"></i></span></div>
+    <div class="kpi-value" id="kpiFraud">—</div>
+    <div class="kpi-foot"><span class="trend down" id="kpiFraudRate">—</span><span>detection rate</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Total value processed</span><span class="kpi-icon cyan"><i class="bi bi-currency-rupee"></i></span></div>
+    <div class="kpi-value" id="kpiAmount">—</div>
+    <div class="kpi-foot"><span class="text-danger fw-700" id="kpiFraudAmount">—</span><span>fraud exposure</span></div>
+  </div>
+</div>
+
+<div class="grid grid-8-4 mb-16">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Transaction volume &amp; fraud trend</div>
+        <div class="card-sub">Daily scored payments over the last 30 days</div>
+      </div>
+      <div class="d-flex gap-12 align-center">
+        <span class="tiny text-muted d-flex align-center gap-6"><span style="width:7px;height:7px;border-radius:50%;background:#4f46e5"></span>Total</span>
+        <span class="tiny text-muted d-flex align-center gap-6"><span style="width:7px;height:7px;border-radius:50%;background:#f43f5e"></span>Fraud</span>
+        <a class="card-link" href="{{ url_for('pages.analytics') }}">Analytics <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap chart-300"><canvas id="trendChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Prediction split</div>
+        <div class="card-sub">Model classification</div>
+      </div>
+      <a class="card-link" href="{{ url_for('pages.transactions') }}">View all</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap chart-260"><canvas id="splitChart"></canvas></div>
+      <div class="divider"></div>
+      <div class="d-flex justify-content-between small mb-2">
+        <span class="text-muted">Confirmed frauds</span><b id="confirmedFrauds">—</b>
+      </div>
+      <div class="d-flex justify-content-between small mb-2">
+        <span class="text-muted">Awaiting review</span><b id="pendingReview">—</b>
+      </div>
+      <div class="d-flex justify-content-between small">
+        <span class="text-muted">Avg. risk score</span><b id="avgRisk">—</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-8-4 mb-16">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Recent transactions</div>
+        <div class="card-sub">Latest payments scored by the live model</div>
+      </div>
+      <a class="card-link" href="{{ url_for('pages.transactions') }}">Full history <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="table-responsive" style="margin-top:14px">
+      <table class="table">
+        <thead><tr><th>Reference</th><th>Sender</th><th>Type</th><th>Amount</th><th>Prediction</th><th>Review</th><th>Risk</th><th></th></tr></thead>
+        <tbody id="recentBody"><tr><td colspan="8"><div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Loading transactions…</div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card d-flex flex-column">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Fraud alerts</div>
+        <div class="card-sub">Open and acknowledged cases</div>
+      </div>
+      <a class="card-link" href="{{ url_for('pages.alerts') }}">Triage <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="alert-list" id="alertList" style="margin-top:10px;flex:1">
+      <div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Loading alerts…</div>
+    </div>
+    <div class="p-3 border-top d-flex justify-content-between align-items-center">
+      <span class="tiny text-muted"><span id="openAlertCount">—</span> unresolved</span>
+      <a class="btn btn-sm btn-soft" href="{{ url_for('pages.detect') }}"><i class="bi bi-shield-check"></i> Score payment</a>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-3 mb-16">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Fraud by payment type</div><div class="card-sub">Predicted frauds by channel</div></div></div>
+    <div class="card-body"><div class="chart-wrap chart-220"><canvas id="typeChart"></canvas></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Risk score distribution</div><div class="card-sub">All scored transactions</div></div></div>
+    <div class="card-body"><div class="chart-wrap chart-220"><canvas id="riskChart"></canvas></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Active model</div><div class="card-sub">Deployed pipeline</div></div><a class="card-link" href="{{ url_for('pages.model_performance') }}">Details</a></div>
+    <div class="card-body">
+      <div class="d-flex align-center gap-10 mb-3">
+        <div class="kpi-icon" style="width:42px;height:42px;border-radius:12px"><i class="bi bi-cpu"></i></div>
+        <div><div class="fw-700" id="modelName">—</div><div class="tiny text-muted" id="modelVersion">—</div></div>
+      </div>
+      <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Decision threshold</span><b id="modelThreshold">—</b></div>
+      <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Recall</span><b id="modelRecall">—</b></div>
+      <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Precision</span><b id="modelPrecision">—</b></div>
+      <div class="d-flex justify-content-between small"><span class="text-muted">PR-AUC</span><b id="modelPrauc">—</b></div>
+      <div class="disclaimer mt-3"><i class="bi bi-info-circle-fill"></i><div>Predictions are statistical signals, not confirmed fraud. Analysts review every alert.</div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/js/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

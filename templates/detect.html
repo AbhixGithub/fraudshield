@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="detect-grid">
+  <div class="card">
+    <div class="card-header" style="padding-bottom:16px">
+      <div>
+        <div class="card-title">Score a payment</div>
+        <div class="card-sub">The model evaluates the transaction in real time and stores the result.</div>
+      </div>
+      <span class="badge badge-review"><i class="bi bi-cpu"></i> Live inference</span>
+    </div>
+    <form id="detectForm" novalidate>
+      <div class="form-section">
+        <div class="form-section-title"><span class="step">1</span> Transaction details</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="txn_ref">Transaction ID <span class="text-muted">(optional)</span></label>
+            <input class="form-control" id="txn_ref" name="txn_ref" maxlength="64" placeholder="Auto-generated if blank">
+            <div class="field-error" data-error-for="txn_ref"></div>
+          </div>
+          <div class="field">
+            <label for="type">Transaction type</label>
+            <select class="form-select" id="type" name="type" required>
+              <option value="PAYMENT">PAYMENT</option>
+              <option value="TRANSFER">TRANSFER</option>
+              <option value="CASH_OUT">CASH_OUT</option>
+              <option value="CASH_IN">CASH_IN</option>
+              <option value="DEBIT">DEBIT</option>
+            </select>
+            <div class="field-error" data-error-for="type"></div>
+          </div>
+          <div class="field">
+            <label for="amount">Amount</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input class="form-control" id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="field-error" data-error-for="amount"></div>
+          </div>
+          <div class="field">
+            <label for="occurred_at">Transaction time</label>
+            <input class="form-control" id="occurred_at" name="occurred_at" type="datetime-local">
+            <div class="field-error" data-error-for="occurred_at"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><span class="step">2</span> Sender account</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="sender_name">Account holder</label>
+            <input class="form-control" id="sender_name" name="sender_name" placeholder="e.g. Jordan Ellis" required>
+            <div class="field-error" data-error-for="sender_name"></div>
+          </div>
+          <div class="field">
+            <label for="sender_account">Account number</label>
+            <input class="form-control" id="sender_account" name="sender_account" placeholder="e.g. ACC-1001" required>
+            <div class="field-error" data-error-for="sender_account"></div>
+          </div>
+          <div class="field">
+            <label for="sender_balance_before">Opening balance</label>
+            <div class="input-group"><span class="input-group-text">₹</span><input class="form-control" id="sender_balance_before" name="sender_balance_before" type="number" step="0.01" min="0" placeholder="0.00" required></div>
+            <div class="field-error" data-error-for="sender_balance_before"></div>
+          </div>
+          <div class="field">
+            <label for="sender_balance_after">Closing balance</label>
+            <div class="input-group"><span class="input-group-text">₹</span><input class="form-control" id="sender_balance_after" name="sender_balance_after" type="number" step="0.01" min="0" placeholder="0.00" required></div>
+            <div class="field-error" data-error-for="sender_balance_after"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><span class="step">3</span> Receiver account</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="receiver_name">Account holder</label>
+            <input class="form-control" id="receiver_name" name="receiver_name" placeholder="e.g. Bluebird Market" required>
+            <div class="field-error" data-error-for="receiver_name"></div>
+          </div>
+          <div class="field">
+            <label for="receiver_account">Account number</label>
+            <input class="form-control" id="receiver_account" name="receiver_account" placeholder="e.g. ACC-9001" required>
+            <div class="field-error" data-error-for="receiver_account"></div>
+          </div>
+          <div class="field">
+            <label for="receiver_balance_before">Opening balance</label>
+            <div class="input-group"><span class="input-group-text">₹</span><input class="form-control" id="receiver_balance_before" name="receiver_balance_before" type="number" step="0.01" min="0" placeholder="0.00" required></div>
+            <div class="field-error" data-error-for="receiver_balance_before"></div>
+          </div>
+          <div class="field">
+            <label for="receiver_balance_after">Closing balance</label>
+            <div class="input-group"><span class="input-group-text">₹</span><input class="form-control" id="receiver_balance_after" name="receiver_balance_after" type="number" step="0.01" min="0" placeholder="0.00" required></div>
+            <div class="field-error" data-error-for="receiver_balance_after"></div>
+          </div>
+          <div class="field span-2">
+            <label class="d-flex align-center gap-8" style="text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:#334155">
+              <input class="form-check-input m-0" type="checkbox" id="receiver_is_merchant" name="receiver_is_merchant">
+              Receiver is a merchant account
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><span class="step">4</span> Context <span class="tiny text-muted fw-normal">(optional)</span></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="device">Device / channel</label>
+            <input class="form-control" id="device" name="device" maxlength="80" placeholder="e.g. iPhone 15 · Safari">
+          </div>
+          <div class="field">
+            <label for="location">Location</label>
+            <input class="form-control" id="location" name="location" maxlength="120" placeholder="e.g. Austin, US">
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="tiny text-muted mb-2">Load an example to explore model behaviour:</div>
+          <div class="quick-examples">
+            <button type="button" class="chip-btn" data-example="genuine">Genuine payment</button>
+            <button type="button" class="chip-btn fraud" data-example="mismatch">Balance mismatch</button>
+            <button type="button" class="chip-btn fraud" data-example="drained">Account drained</button>
+            <button type="button" class="chip-btn fraud" data-example="highvalue">High-value transfer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section d-flex align-center justify-content-between gap-12 flex-wrap">
+        <div class="tiny text-muted" style="max-width:360px"><i class="bi bi-shield-lock"></i> Account numbers are masked in the API and dashboard. Inputs are validated server-side.</div>
+        <div class="d-flex gap-8">
+          <button type="button" class="btn btn-ghost" id="resetForm">Reset</button>
+          <button type="submit" class="btn btn-primary btn-lg" id="scoreBtn"><i class="bi bi-shield-check"></i> Score payment</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <aside class="card result-panel" id="resultPanel">
+    <div class="result-empty" id="resultEmpty">
+      <div class="shield-orb"><i class="bi bi-shield-shaded"></i></div>
+      <h3>Awaiting a transaction</h3>
+      <p>Enter payment details or load an example. The trained model returns a fraud probability, a decision and the reasons behind it.</p>
+      <div class="divider"></div>
+      <div class="d-flex justify-content-center gap-12 tiny text-muted flex-wrap">
+        <span><i class="bi bi-lightning-charge"></i> Real-time scoring</span>
+        <span><i class="bi bi-diagram-3"></i> Local explanations</span>
+        <span><i class="bi bi-database-check"></i> Saved to history</span>
+      </div>
+    </div>
+    <div id="resultBody" class="hidden"></div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/detect.js') }}"></script>
+{% endblock %}

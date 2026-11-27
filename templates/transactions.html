@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mb-16">
+  <form class="filters" id="filterForm">
+    <div class="field" style="flex:1.5;min-width:220px">
+      <label for="q">Search</label>
+      <input class="form-control" id="q" name="q" placeholder="Transaction ID, name or account…">
+    </div>
+    <div class="field" style="min-width:130px">
+      <label for="filterType">Type</label>
+      <select class="form-select" id="filterType" name="type">
+        <option value="ALL">All types</option>
+        <option value="PAYMENT">PAYMENT</option>
+        <option value="TRANSFER">TRANSFER</option>
+        <option value="CASH_OUT">CASH_OUT</option>
+        <option value="CASH_IN">CASH_IN</option>
+        <option value="DEBIT">DEBIT</option>
+      </select>
+    </div>
+    <div class="field" style="min-width:145px">
+      <label for="filterStatus">Prediction</label>
+      <select class="form-select" id="filterStatus" name="status">
+        <option value="all">All predictions</option>
+        <option value="fraud">Predicted fraud</option>
+        <option value="genuine">Genuine</option>
+        <option value="confirmed">Confirmed fraud</option>
+        <option value="pending">Awaiting review</option>
+        <option value="cleared">Cleared</option>
+      </select>
+    </div>
+    <div class="field" style="min-width:135px">
+      <label for="date_from">From</label>
+      <input class="form-control" id="date_from" name="date_from" type="date">
+    </div>
+    <div class="field" style="min-width:135px">
+      <label for="date_to">To</label>
+      <input class="form-control" id="date_to" name="date_to" type="date">
+    </div>
+    <div class="field" style="min-width:110px">
+      <label for="min_amount">Min ₹</label>
+      <input class="form-control" id="min_amount" name="min_amount" type="number" min="0" step="1" placeholder="0">
+    </div>
+    <div class="field" style="min-width:110px">
+      <label for="max_amount">Max ₹</label>
+      <input class="form-control" id="max_amount" name="max_amount" type="number" min="0" step="1" placeholder="Any">
+    </div>
+    <div class="field" style="min-width:130px">
+      <label for="sort">Sort</label>
+      <select class="form-select" id="sort" name="sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="amount_desc">Amount high → low</option>
+        <option value="amount_asc">Amount low → high</option>
+        <option value="risk_desc">Risk high → low</option>
+      </select>
+    </div>
+    <div class="d-flex gap-8" style="padding-bottom:1px">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-funnel"></i> Apply</button>
+      <button class="btn btn-outline" type="button" id="resetFilters"><i class="bi bi-arrow-counterclockwise"></i></button>
+      <button class="btn btn-outline" type="button" id="exportBtn"><i class="bi bi-download"></i> CSV</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <div class="card-title">All scored payments</div>
+      <div class="card-sub" id="resultSummary">Loading transactions…</div>
+    </div>
+    <a class="btn btn-sm btn-soft" href="{{ url_for('pages.detect') }}"><i class="bi bi-plus-lg"></i> Score payment</a>
+  </div>
+  <div class="table-responsive" style="margin-top:14px">
+    <table class="table">
+      <thead>
+        <tr><th>Reference</th><th>Sender</th><th>Receiver</th><th>Type</th><th>Amount</th><th>Prediction</th><th>Review</th><th>Risk</th><th></th></tr>
+      </thead>
+      <tbody id="txnBody">
+        <tr><td colspan="9"><div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Loading transactions…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination-bar">
+    <span id="pageInfo">—</span>
+    <div class="pagination-btns" id="pagination"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/transactions.js') }}"></script>
+{% endblock %}

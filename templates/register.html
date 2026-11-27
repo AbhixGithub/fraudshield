@@ -1,0 +1,93 @@
+{% extends "auth_base.html" %}
+{% block content %}
+<div class="auth-shell">
+  <section class="auth-brand">
+    <a class="brand" href="{{ url_for('pages.login') }}">
+      <span class="brand-mark"><i class="bi bi-shield-fill-check"></i></span>
+      <span>
+        <span class="brand-name">{{ app_name }}</span>
+        <span class="brand-sub">Fraud Intelligence</span>
+      </span>
+    </a>
+    <div class="auth-hero">
+      <span class="eyebrow"><span class="live-dot"></span> Analyst onboarding</span>
+      <h1>One console. Every payment signal.</h1>
+      <p>Create an analyst account to score transactions, investigate model alerts and review fraud patterns across the portfolio.</p>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <i class="bi bi-fingerprint"></i>
+          <b>Risk in context</b>
+          <span>Probability, rules and local explanations together.</span>
+        </div>
+        <div class="auth-feature">
+          <i class="bi bi-clock-history"></i>
+          <b>Complete audit trail</b>
+          <span>Every review and alert action is recorded.</span>
+        </div>
+        <div class="auth-feature">
+          <i class="bi bi-lock"></i>
+          <b>Hashed credentials</b>
+          <span>scrypt password hashing and CSRF-protected sessions.</span>
+        </div>
+        <div class="auth-feature">
+          <i class="bi bi-database-check"></i>
+          <b>Persistent history</b>
+          <span>Transactions and predictions stored in SQLite.</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-foot">
+      <span>© {{ current_year }} {{ app_name }}</span>
+      <span>Analyst accounts are non-administrative by default</span>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-form-wrap">
+      <div class="brand auth-logo-mobile">
+        <span class="brand-mark"><i class="bi bi-shield-fill-check"></i></span>
+        <span>
+          <span class="brand-name">{{ app_name }}</span>
+          <span class="brand-sub">Fraud Intelligence</span>
+        </span>
+      </div>
+      <div class="auth-form-head">
+        <h2>Create your account</h2>
+        <p>Analyst access · no credit card required.</p>
+      </div>
+      <div class="auth-alert" id="authAlert"></div>
+      <form class="auth-form" id="registerForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="name">Full name</label>
+          <input class="form-control" type="text" id="name" name="name" autocomplete="name" placeholder="Jordan Lee" required>
+          <div class="field-error" data-error-for="name"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">Work email</label>
+          <input class="form-control" type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+          <div class="field-error" data-error-for="email"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-wrap">
+            <input class="form-control" type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 10 characters" required>
+            <button class="toggle-pass" type="button" data-target="password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="form-text mt-1">10+ characters with upper, lower, number and symbol.</div>
+          <div class="field-error" data-error-for="password"></div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label" for="confirm_password">Confirm password</label>
+          <input class="form-control" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" placeholder="Repeat password" required>
+          <div class="field-error" data-error-for="confirm_password"></div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg auth-submit" type="submit" id="registerBtn">
+          <span class="spinner-border spinner-border-sm hidden" id="registerSpinner"></span>
+          Create analyst account
+        </button>
+      </form>
+      <div class="auth-switch">Already have an account? <a href="{{ url_for('pages.login') }}">Sign in</a></div>
+    </div>
+  </section>
+</div>
+{% endblock %}

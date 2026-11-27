@@ -1,0 +1,639 @@
+{
+  "version": "1.0.0+20261125.1009",
+  "trained_at": "2026-11-25T10:09:15.920401+00:00",
+  "model_name": "XGBoost",
+  "model_key": "xgboost",
+  "threshold": 0.9725440740585327,
+  "decision_rule": "fraud_probability >= 0.9725 -> suspicious",
+  "features": [
+    "amount",
+    "log_amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "hour",
+    "is_night",
+    "amount_ratio_orig",
+    "amount_ratio_dest",
+    "orig_balance_error",
+    "dest_balance_error",
+    "balance_change_orig",
+    "balance_change_dest",
+    "sender_emptied",
+    "receiver_new",
+    "is_merchant",
+    "type"
+  ],
+  "numeric_features": [
+    "amount",
+    "log_amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "hour",
+    "is_night",
+    "amount_ratio_orig",
+    "amount_ratio_dest",
+    "orig_balance_error",
+    "dest_balance_error",
+    "balance_change_orig",
+    "balance_change_dest",
+    "sender_emptied",
+    "receiver_new",
+    "is_merchant"
+  ],
+  "categorical_features": [
+    "type"
+  ],
+  "baseline": {
+    "amount": 80519.745,
+    "log_amount": 11.296270132036483,
+    "oldbalanceOrg": 15960.0,
+    "newbalanceOrig": 0.0,
+    "oldbalanceDest": 120858.58,
+    "newbalanceDest": 212306.435,
+    "hour": 16.0,
+    "is_night": 0.0,
+    "amount_ratio_orig": 5.435875910341487,
+    "amount_ratio_dest": 0.9773773407340651,
+    "orig_balance_error": -61039.220000000016,
+    "dest_balance_error": 3469.1099999997396,
+    "balance_change_orig": 0.0,
+    "balance_change_dest": 0.0,
+    "sender_emptied": 0.0,
+    "receiver_new": 0.0,
+    "is_merchant": 0.0,
+    "type": "CASH_OUT"
+  },
+  "feature_importance": [
+    {
+      "feature": "balance_change_orig",
+      "importance": 0.69765
+    },
+    {
+      "feature": "newbalanceOrig",
+      "importance": 0.18331
+    },
+    {
+      "feature": "orig_balance_error",
+      "importance": 0.08713
+    },
+    {
+      "feature": "amount",
+      "importance": 0.00922
+    },
+    {
+      "feature": "dest_balance_error",
+      "importance": 0.00686
+    },
+    {
+      "feature": "oldbalanceOrg",
+      "importance": 0.00538
+    },
+    {
+      "feature": "is_merchant",
+      "importance": 0.00287
+    },
+    {
+      "feature": "type_CASH_IN",
+      "importance": 0.00121
+    },
+    {
+      "feature": "amount_ratio_dest",
+      "importance": 0.00099
+    },
+    {
+      "feature": "balance_change_dest",
+      "importance": 0.00097
+    },
+    {
+      "feature": "oldbalanceDest",
+      "importance": 0.00075
+    },
+    {
+      "feature": "hour",
+      "importance": 0.00066
+    },
+    {
+      "feature": "newbalanceDest",
+      "importance": 0.00061
+    },
+    {
+      "feature": "type_CASH_OUT",
+      "importance": 0.0006
+    },
+    {
+      "feature": "receiver_new",
+      "importance": 0.00052
+    },
+    {
+      "feature": "type_TRANSFER",
+      "importance": 0.00046
+    },
+    {
+      "feature": "amount_ratio_orig",
+      "importance": 0.00041
+    },
+    {
+      "feature": "sender_emptied",
+      "importance": 0.00041
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_night",
+      "importance": 0.0
+    }
+  ],
+  "comparison": [
+    {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "params": {
+        "classifier__C": 0.1
+      },
+      "threshold": 0.9037889324543478,
+      "threshold_strategy": "max validation F2",
+      "validation": {
+        "threshold": 0.9037889324543478,
+        "validation_f2": 0.8457651588065447,
+        "validation_precision": 0.7608225108225108,
+        "validation_recall": 0.870049504950495
+      },
+      "test": {
+        "threshold": 0.9037889324543478,
+        "accuracy": 0.9942917731815013,
+        "precision": 0.7222767419038273,
+        "recall": 0.8699763593380615,
+        "f1": 0.7892761394101877,
+        "f2": 0.8357937769702476,
+        "roc_auc": 0.996666434438759,
+        "pr_auc": 0.8918915530287018,
+        "brier": 0.026140158591783313,
+        "confusion_matrix": {
+          "tn": 67719,
+          "fp": 283,
+          "fn": 110,
+          "tp": 736
+        },
+        "predicted_fraud": 1019,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "accuracy": 0.9638914710666977,
+        "precision": 0.25226586102719034,
+        "recall": 0.9869976359338062,
+        "f1": 0.4018286814244466,
+        "f2": 0.6236928592769645,
+        "roc_auc": 0.996666434438759,
+        "pr_auc": 0.8918915530287018,
+        "brier": 0.026140158591783313,
+        "confusion_matrix": {
+          "tn": 65527,
+          "fp": 2475,
+          "fn": 11,
+          "tp": 835
+        },
+        "predicted_fraud": 3310,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "train_seconds": 2.49,
+      "deployable": true
+    },
+    {
+      "key": "logistic_regression_smote",
+      "name": "Logistic Regression (SMOTE)",
+      "params": {},
+      "threshold": 0.696328388622953,
+      "threshold_strategy": "max validation F2",
+      "validation": {
+        "threshold": 0.696328388622953,
+        "validation_f2": 0.8640093786635406,
+        "validation_precision": 0.7134559535333979,
+        "validation_recall": 0.9121287128712872
+      },
+      "test": {
+        "threshold": 0.696328388622953,
+        "accuracy": 0.9934493376713921,
+        "precision": 0.673702726473175,
+        "recall": 0.9054373522458629,
+        "f1": 0.7725668179525971,
+        "f2": 0.8471577084715771,
+        "roc_auc": 0.9973090243556318,
+        "pr_auc": 0.9154871622927385,
+        "brier": 0.010625183097349816,
+        "confusion_matrix": {
+          "tn": 67631,
+          "fp": 371,
+          "fn": 80,
+          "tp": 766
+        },
+        "predicted_fraud": 1137,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "accuracy": 0.9867824773413897,
+        "precision": 0.48097502972651607,
+        "recall": 0.9562647754137116,
+        "f1": 0.6400316455696202,
+        "f2": 0.7984603237268062,
+        "roc_auc": 0.9973090243556318,
+        "pr_auc": 0.9154871622927385,
+        "brier": 0.010625183097349816,
+        "confusion_matrix": {
+          "tn": 67129,
+          "fp": 873,
+          "fn": 37,
+          "tp": 809
+        },
+        "predicted_fraud": 1682,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "train_seconds": 3.1,
+      "deployable": true
+    },
+    {
+      "key": "decision_tree",
+      "name": "Decision Tree",
+      "params": {
+        "classifier__min_samples_leaf": 100,
+        "classifier__max_depth": 20,
+        "classifier__criterion": "gini"
+      },
+      "threshold": 0.9986480579333661,
+      "threshold_strategy": "max validation F2",
+      "validation": {
+        "threshold": 0.9986480579333661,
+        "validation_f2": 0.997027495665098,
+        "validation_precision": 1.0,
+        "validation_recall": 0.9962871287128713
+      },
+      "test": {
+        "threshold": 0.9986480579333661,
+        "accuracy": 0.9998692772484313,
+        "precision": 0.9952662721893492,
+        "recall": 0.9940898345153665,
+        "f1": 0.9946777054997044,
+        "f2": 0.9943248995034287,
+        "roc_auc": 0.9999819571431046,
+        "pr_auc": 0.9972399512152037,
+        "brier": 0.0007406838755192884,
+        "confusion_matrix": {
+          "tn": 67998,
+          "fp": 4,
+          "fn": 5,
+          "tp": 841
+        },
+        "predicted_fraud": 845,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "accuracy": 0.9995061584940739,
+        "precision": 0.9613636363636363,
+        "recall": 1.0,
+        "f1": 0.9803012746234068,
+        "f2": 0.9920262664165104,
+        "roc_auc": 0.9999819571431046,
+        "pr_auc": 0.9972399512152037,
+        "brier": 0.0007406838755192884,
+        "confusion_matrix": {
+          "tn": 67968,
+          "fp": 34,
+          "fn": 0,
+          "tp": 846
+        },
+        "predicted_fraud": 880,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "train_seconds": 4.62,
+      "deployable": true
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest",
+      "params": {
+        "classifier__min_samples_leaf": 3,
+        "classifier__max_features": "sqrt",
+        "classifier__max_depth": 12
+      },
+      "threshold": 0.47108502055012014,
+      "threshold_strategy": "max validation F2",
+      "validation": {
+        "threshold": 0.47108502055012014,
+        "validation_f2": 0.999752536500866,
+        "validation_precision": 0.9987639060568603,
+        "validation_recall": 1.0
+      },
+      "test": {
+        "threshold": 0.47108502055012014,
+        "accuracy": 0.9999709504996515,
+        "precision": 0.9976415094339622,
+        "recall": 1.0,
+        "f1": 0.9988193624557261,
+        "f2": 0.9995274102079396,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 2.9258765546583882e-05,
+        "confusion_matrix": {
+          "tn": 68000,
+          "fp": 2,
+          "fn": 0,
+          "tp": 846
+        },
+        "predicted_fraud": 848,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "accuracy": 0.9999709504996515,
+        "precision": 0.9976415094339622,
+        "recall": 1.0,
+        "f1": 0.9988193624557261,
+        "f2": 0.9995274102079396,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 2.9258765546583882e-05,
+        "confusion_matrix": {
+          "tn": 68000,
+          "fp": 2,
+          "fn": 0,
+          "tp": 846
+        },
+        "predicted_fraud": 848,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "train_seconds": 72.7,
+      "deployable": true
+    },
+    {
+      "key": "xgboost",
+      "name": "XGBoost",
+      "params": {
+        "classifier__subsample": 1.0,
+        "classifier__reg_lambda": 1.0,
+        "classifier__min_child_weight": 5,
+        "classifier__max_depth": 8,
+        "classifier__learning_rate": 0.05,
+        "classifier__colsample_bytree": 1.0
+      },
+      "threshold": 0.9725440740585327,
+      "threshold_strategy": "max validation F2",
+      "validation": {
+        "threshold": 0.9725440740585327,
+        "validation_f2": 1.0,
+        "validation_precision": 1.0,
+        "validation_recall": 1.0
+      },
+      "test": {
+        "threshold": 0.9725440740585327,
+        "accuracy": 0.9999709504996515,
+        "precision": 0.9976415094339622,
+        "recall": 1.0,
+        "f1": 0.9988193624557261,
+        "f2": 0.9995274102079396,
+        "roc_auc": 0.9999998261767158,
+        "pr_auc": 0.9999859697704943,
+        "brier": 3.6863777495455e-05,
+        "confusion_matrix": {
+          "tn": 68000,
+          "fp": 2,
+          "fn": 0,
+          "tp": 846
+        },
+        "predicted_fraud": 848,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "accuracy": 0.9999564257494771,
+        "precision": 0.9964664310954063,
+        "recall": 1.0,
+        "f1": 0.9982300884955753,
+        "f2": 0.9992912827781715,
+        "roc_auc": 0.9999998261767158,
+        "pr_auc": 0.9999859697704943,
+        "brier": 3.6863777495455e-05,
+        "confusion_matrix": {
+          "tn": 67999,
+          "fp": 3,
+          "fn": 0,
+          "tp": 846
+        },
+        "predicted_fraud": 849,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "train_seconds": 7.0,
+      "deployable": true
+    },
+    {
+      "key": "isolation_forest",
+      "name": "Isolation Forest",
+      "params": {},
+      "threshold": 0.4656803726660135,
+      "threshold_strategy": "max validation F2 (anomaly score)",
+      "validation": {
+        "threshold": 0.4656803726660135,
+        "validation_f2": 0.488599348534202,
+        "validation_precision": 0.3277494537509104,
+        "validation_recall": 0.556930693069307
+      },
+      "test": {
+        "threshold": 0.4656803726660135,
+        "accuracy": 0.9784016964908203,
+        "precision": 0.3030116779348494,
+        "recall": 0.58274231678487,
+        "f1": 0.39870602507076425,
+        "f2": 0.49191778088205945,
+        "roc_auc": 0.9348095414799023,
+        "pr_auc": 0.32693450486060005,
+        "brier": 0.12421757419311144,
+        "confusion_matrix": {
+          "tn": 66868,
+          "fp": 1134,
+          "fn": 353,
+          "tp": 493
+        },
+        "predicted_fraud": 1627,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "accuracy": 0.9865936555891238,
+        "precision": 0.45006485084306097,
+        "recall": 0.4101654846335697,
+        "f1": 0.4291898577612863,
+        "f2": 0.4175691937424789,
+        "roc_auc": 0.9348095414799023,
+        "pr_auc": 0.32693450486060005,
+        "brier": 0.12421757419311144,
+        "confusion_matrix": {
+          "tn": 67578,
+          "fp": 424,
+          "fn": 499,
+          "tp": 347
+        },
+        "predicted_fraud": 771,
+        "support_fraud": 846,
+        "support_total": 68848
+      },
+      "train_seconds": 5.8,
+      "deployable": false
+    }
+  ],
+  "best": {
+    "key": "xgboost",
+    "name": "XGBoost",
+    "params": {
+      "classifier__subsample": 1.0,
+      "classifier__reg_lambda": 1.0,
+      "classifier__min_child_weight": 5,
+      "classifier__max_depth": 8,
+      "classifier__learning_rate": 0.05,
+      "classifier__colsample_bytree": 1.0
+    },
+    "threshold": 0.9725440740585327,
+    "threshold_strategy": "max validation F2",
+    "validation": {
+      "threshold": 0.9725440740585327,
+      "validation_f2": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    },
+    "test": {
+      "threshold": 0.9725440740585327,
+      "accuracy": 0.9999709504996515,
+      "precision": 0.9976415094339622,
+      "recall": 1.0,
+      "f1": 0.9988193624557261,
+      "f2": 0.9995274102079396,
+      "roc_auc": 0.9999998261767158,
+      "pr_auc": 0.9999859697704943,
+      "brier": 3.6863777495455e-05,
+      "confusion_matrix": {
+        "tn": 68000,
+        "fp": 2,
+        "fn": 0,
+        "tp": 846
+      },
+      "predicted_fraud": 848,
+      "support_fraud": 846,
+      "support_total": 68848
+    },
+    "test_at_0_5": {
+      "threshold": 0.5,
+      "accuracy": 0.9999564257494771,
+      "precision": 0.9964664310954063,
+      "recall": 1.0,
+      "f1": 0.9982300884955753,
+      "f2": 0.9992912827781715,
+      "roc_auc": 0.9999998261767158,
+      "pr_auc": 0.9999859697704943,
+      "brier": 3.6863777495455e-05,
+      "confusion_matrix": {
+        "tn": 67999,
+        "fp": 3,
+        "fn": 0,
+        "tp": 846
+      },
+      "predicted_fraud": 849,
+      "support_fraud": 846,
+      "support_total": 68848
+    },
+    "train_seconds": 7.0,
+    "deployable": true
+  },
+  "dataset": {
+    "source": "PaySim Mobile Money Dataset (synthetic simulator)",
+    "source_url": "https://huggingface.co/datasets/theman10/paysim/resolve/main/paysim.csv",
+    "source_rows": 6362620,
+    "source_frauds": 8213,
+    "source_fraud_rate": 0.001290820448180152,
+    "sample_rows": 329932,
+    "sample_frauds": 8213,
+    "sample_fraud_rate": 0.02489300825624674,
+    "split_steps": {
+      "train_max": 594,
+      "val_max": 668
+    },
+    "sampling_fractions": {
+      "train": 0.03208994941179925,
+      "val": 1.0,
+      "test": 1.0
+    },
+    "split_counts": {
+      "train": {
+        "genuine": 199793,
+        "fraud": 6559
+      },
+      "val": {
+        "genuine": 53924,
+        "fraud": 808
+      },
+      "test": {
+        "genuine": 68002,
+        "fraud": 846
+      }
+    },
+    "seed": 42,
+    "generated_at": "2026-11-25T09:52:08.843161+00:00",
+    "note": "All fraud rows are retained. Genuine rows are randomly subsampled. The test split is close to the natural fraud prevalence; the training split is intentionally fraud-enriched to support learning.",
+    "split_strategy": "time-based",
+    "train_rows": 206352,
+    "val_rows": 54732,
+    "test_rows": 68848,
+    "train_fraud": 6559,
+    "val_fraud": 808,
+    "test_fraud": 846
+  },
+  "split": {
+    "strategy": "time-based",
+    "train_steps": [
+      1,
+      594
+    ],
+    "val_steps": [
+      595,
+      668
+    ],
+    "test_steps": [
+      669,
+      743
+    ],
+    "train_rows": 206352,
+    "val_rows": 54732,
+    "test_rows": 68848
+  },
+  "environment": {
+    "python": "3.14.6",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "training_seconds": 102.6,
+  "limitations": [
+    "PaySim is a synthetic simulator, not real customer data.",
+    "Fraud labels only exist for TRANSFER and CASH_OUT transactions.",
+    "The training split is fraud-enriched; the test split is closer to natural prevalence.",
+    "Probability calibration should be re-validated before production use."
+  ]
+}

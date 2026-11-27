@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="settings-grid">
+  <div class="d-flex" style="flex-direction:column;gap:16px">
+    <div class="card profile-card">
+      <span class="avatar lg" id="profileAvatar" style="background:#4f46e5">—</span>
+      <h3 id="profileName">Loading…</h3>
+      <p id="profileEmail">—</p>
+      <div class="d-flex justify-content-center gap-8 mt-2">
+        <span class="badge badge-review" id="profileRole">—</span>
+        <span class="badge badge-neutral" id="profileStatus">Active</span>
+      </div>
+      <div class="divider"></div>
+      <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Member since</span><b id="profileJoined">—</b></div>
+      <div class="d-flex justify-content-between small"><span class="text-muted">Last sign-in</span><b id="profileLastLogin">—</b></div>
+    </div>
+
+    <div class="card settings-nav">
+      <a href="#account" class="active"><i class="bi bi-person"></i> Account details</a>
+      <a href="#preferences"><i class="bi bi-bell"></i> Alert preferences</a>
+      <a href="#security"><i class="bi bi-shield-lock"></i> Password &amp; security</a>
+      <a href="{{ url_for('pages.model_performance') }}"><i class="bi bi-cpu"></i> Model information</a>
+    </div>
+
+    <div class="card card-pad">
+      <div class="tiny text-muted" style="line-height:1.7">
+        <b class="d-block mb-1" style="color:var(--text)">Session protections</b>
+        Passwords are hashed with scrypt. All state-changing requests require a CSRF token.
+        Five failed sign-ins lock the account temporarily.
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex" style="flex-direction:column;gap:16px">
+    <div class="card" id="account">
+      <div class="settings-section">
+        <h3>Account details</h3>
+        <p>Update how your name appears in reviews and the audit trail.</p>
+        <form id="profileForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input class="form-control" id="name" name="name" maxlength="80" required>
+              <div class="field-error" data-error-for="name"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input class="form-control" id="email" name="email" type="email" disabled>
+              <div class="form-text">Email changes require an administrator.</div>
+            </div>
+            <div class="field">
+              <label for="role">Role</label>
+              <input class="form-control" id="role" name="role" disabled>
+            </div>
+            <div class="field">
+              <label for="timezone">Reporting timezone</label>
+              <select class="form-select" id="timezone" name="timezone">
+                <option value="UTC">UTC</option>
+                <option value="America/New_York">America/New_York</option>
+                <option value="America/Chicago">America/Chicago</option>
+                <option value="America/Los_Angeles">America/Los_Angeles</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="Europe/Berlin">Europe/Berlin</option>
+                <option value="Asia/Dubai">Asia/Dubai</option>
+                <option value="Asia/Singapore">Asia/Singapore</option>
+                <option value="Asia/Tokyo">Asia/Tokyo</option>
+                <option value="Australia/Sydney">Australia/Sydney</option>
+              </select>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end mt-16">
+            <button class="btn btn-primary" type="submit" id="saveProfileBtn"><i class="bi bi-check2"></i> Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" id="preferences">
+      <div class="settings-section">
+        <h3>Alert preferences</h3>
+        <p>These preferences are stored on your analyst profile.</p>
+        <form id="preferencesForm" novalidate>
+          <div class="grid grid-2" style="gap:18px">
+            <div class="field">
+              <label for="alert_threshold">Personal review threshold — <span id="thresholdValue">50%</span></label>
+              <input class="form-range" type="range" id="alert_threshold" name="alert_threshold" min="10" max="99" step="1" value="50">
+              <div class="form-text">Only used to highlight alerts in your queue; the deployed model threshold is set at training time.</div>
+            </div>
+            <div class="field">
+              <label>Notification channel</label>
+              <div class="security-note align-center" style="justify-content:space-between">
+                <div><b>Email alerts</b><div class="tiny">Receive a digest when critical cases are opened.</div></div>
+                <div class="form-check form-switch m-0">
+                  <input class="form-check-input" type="checkbox" id="email_alerts" name="email_alerts">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end mt-16">
+            <button class="btn btn-primary" type="submit" id="savePrefsBtn"><i class="bi bi-check2"></i> Save preferences</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" id="security">
+      <div class="settings-section">
+        <h3>Change password</h3>
+        <p>Choose a strong password with at least 10 characters, mixed case, a number and a symbol.</p>
+        <form id="passwordForm" novalidate>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="current_password">Current password</label>
+              <div class="password-wrap">
+                <input class="form-control" id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+                <button class="toggle-pass" type="button" data-target="current_password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              </div>
+              <div class="field-error" data-error-for="current_password"></div>
+            </div>
+            <div class="field">
+              <label for="new_password">New password</label>
+              <div class="password-wrap">
+                <input class="form-control" id="new_password" name="new_password" type="password" autocomplete="new-password" required>
+                <button class="toggle-pass" type="button" data-target="new_password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              </div>
+              <div class="field-error" data-error-for="new_password"></div>
+            </div>
+            <div class="field">
+              <label for="confirm_password">Confirm new password</label>
+              <div class="password-wrap">
+                <input class="form-control" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+                <button class="toggle-pass" type="button" data-target="confirm_password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              </div>
+              <div class="field-error" data-error-for="confirm_password"></div>
+            </div>
+          </div>
+          <div class="security-note mt-16"><i class="bi bi-info-circle"></i><div>Changing your password does not sign out this session. Rotate credentials immediately if you suspect compromise.</div></div>
+          <div class="d-flex justify-content-end mt-16">
+            <button class="btn btn-primary" type="submit" id="changePasswordBtn"><i class="bi bi-shield-lock"></i> Update password</button>
+          </div>
+        </form>
+      </div>
+      <div class="settings-section">
+        <h3>Session</h3>
+        <p>Sign out of this browser when you are finished reviewing cases.</p>
+        <button class="btn btn-outline" id="settingsLogout"><i class="bi bi-box-arrow-right"></i> Sign out</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

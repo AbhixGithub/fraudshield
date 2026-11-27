@@ -1,0 +1,15 @@
+Flask>=3.0,<4.0
+Flask-Login>=0.6,<1.0
+Flask-SQLAlchemy>=3.1,<4.0
+SQLAlchemy>=2.0,<3.0
+python-dotenv>=1.0
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.1
+imbalanced-learn>=0.12
+joblib>=1.4
+matplotlib>=3.9
+seaborn>=0.13
+pytest>=8.0
+requests>=2.32

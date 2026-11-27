@@ -1,0 +1,36 @@
+{
+  "source": "PaySim Mobile Money Dataset (synthetic simulator)",
+  "source_url": "https://huggingface.co/datasets/theman10/paysim/resolve/main/paysim.csv",
+  "source_rows": 6362620,
+  "source_frauds": 8213,
+  "source_fraud_rate": 0.001290820448180152,
+  "sample_rows": 329932,
+  "sample_frauds": 8213,
+  "sample_fraud_rate": 0.02489300825624674,
+  "split_steps": {
+    "train_max": 594,
+    "val_max": 668
+  },
+  "sampling_fractions": {
+    "train": 0.03208994941179925,
+    "val": 1.0,
+    "test": 1.0
+  },
+  "split_counts": {
+    "train": {
+      "genuine": 199793,
+      "fraud": 6559
+    },
+    "val": {
+      "genuine": 53924,
+      "fraud": 808
+    },
+    "test": {
+      "genuine": 68002,
+      "fraud": 846
+    }
+  },
+  "seed": 42,
+  "generated_at": "2026-11-25T09:52:08.843161+00:00",
+  "note": "All fraud rows are retained. Genuine rows are randomly subsampled. The test split is close to the natural fraud prevalence; the training split is intentionally fraud-enriched to support learning."
+}

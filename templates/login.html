@@ -1,0 +1,100 @@
+{% extends "auth_base.html" %}
+{% block content %}
+<div class="auth-shell">
+  <section class="auth-brand">
+    <a class="brand" href="{{ url_for('pages.login') }}">
+      <span class="brand-mark"><i class="bi bi-shield-fill-check"></i></span>
+      <span>
+        <span class="brand-name">{{ app_name }}</span>
+        <span class="brand-sub">Fraud Intelligence</span>
+      </span>
+    </a>
+    <div class="auth-hero">
+      <span class="eyebrow"><span class="live-dot"></span> Real-time payment protection</span>
+      <h1>Stop fraud before the money moves.</h1>
+      <p>FraudShield scores every payment in milliseconds with a trained machine-learning pipeline, explains the risk, and gives analysts a clear path from alert to resolution.</p>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <i class="bi bi-lightning-charge"></i>
+          <b>Sub-second scoring</b>
+          <span>Model inference, rule checks and explanations in one request.</span>
+        </div>
+        <div class="auth-feature">
+          <i class="bi bi-diagram-3"></i>
+          <b>Explainable risk</b>
+          <span>Feature-level contributions show why a payment was flagged.</span>
+        </div>
+        <div class="auth-feature">
+          <i class="bi bi-shield-lock"></i>
+          <b>Review workflow</b>
+          <span>Separate model predictions from confirmed fraud cases.</span>
+        </div>
+        <div class="auth-feature">
+          <i class="bi bi-graph-up-arrow"></i>
+          <b>Model governance</b>
+          <span>Recall-first evaluation, comparison and deployment metadata.</span>
+        </div>
+      </div>
+      <div class="auth-stat-row">
+        <div class="auth-stat"><div class="v">6.3M</div><div class="l">PaySim rows analysed</div></div>
+        <div class="auth-stat"><div class="v">5</div><div class="l">Algorithms compared</div></div>
+        <div class="auth-stat"><div class="v">&lt;100ms</div><div class="l">Scoring latency</div></div>
+      </div>
+    </div>
+    <div class="auth-foot">
+      <span>© {{ current_year }} {{ app_name }}</span>
+      <span>PaySim research dataset · demo environment</span>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-form-wrap">
+      <div class="brand auth-logo-mobile">
+        <span class="brand-mark"><i class="bi bi-shield-fill-check"></i></span>
+        <span>
+          <span class="brand-name">{{ app_name }}</span>
+          <span class="brand-sub">Fraud Intelligence</span>
+        </span>
+      </div>
+      <div class="auth-form-head">
+        <h2>Welcome back</h2>
+        <p>Sign in to the fraud operations console.</p>
+      </div>
+      <div class="auth-alert" id="authAlert"></div>
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="email">Work email</label>
+          <input class="form-control" type="email" id="email" name="email" autocomplete="username" placeholder="you@company.com" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-wrap">
+            <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button class="toggle-pass" type="button" data-target="password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg auth-submit" type="submit" id="loginBtn">
+          <span class="spinner-border spinner-border-sm hidden" id="loginSpinner"></span>
+          Sign in securely
+        </button>
+      </form>
+      <div class="auth-switch">New to {{ app_name }}? <a href="{{ url_for('pages.register') }}">Create an account</a></div>
+
+      <div class="demo-box">
+        <div class="demo-box-title"><i class="bi bi-key"></i> Demo accounts · click to autofill</div>
+        <div class="demo-creds">
+          <div class="demo-cred" data-email="{{ demo_admin_email }}" data-password="{{ demo_admin_password }}">
+            <span><span class="role">Admin</span> <span class="email">{{ demo_admin_email }}</span></span>
+            <i class="bi bi-arrow-right-circle"></i>
+          </div>
+          <div class="demo-cred" data-email="{{ demo_analyst_email }}" data-password="{{ demo_analyst_password }}">
+            <span><span class="role">Analyst</span> <span class="email">{{ demo_analyst_email }}</span></span>
+            <i class="bi bi-arrow-right-circle"></i>
+          </div>
+        </div>
+        <div class="tiny text-muted mt-2">Created only by <code>flask seed-demo</code>. Change these credentials outside the demo environment.</div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

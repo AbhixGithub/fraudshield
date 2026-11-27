@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Open alerts</span><span class="kpi-icon red"><i class="bi bi-bell-fill"></i></span></div>
+    <div class="kpi-value" id="countOpen">—</div>
+    <div class="kpi-foot">Require triage</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Critical severity</span><span class="kpi-icon amber"><i class="bi bi-exclamation-octagon"></i></span></div>
+    <div class="kpi-value" id="countCritical">—</div>
+    <div class="kpi-foot">Risk score ≥ 90%</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Acknowledged</span><span class="kpi-icon cyan"><i class="bi bi-eye"></i></span></div>
+    <div class="kpi-value" id="countAck">—</div>
+    <div class="kpi-foot">Under investigation</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Resolved</span><span class="kpi-icon green"><i class="bi bi-check2-all"></i></span></div>
+    <div class="kpi-value" id="countResolved">—</div>
+    <div class="kpi-foot">Closed by analysts</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header" style="padding-bottom:14px">
+    <div>
+      <div class="card-title">Alert queue</div>
+      <div class="card-sub">Model-generated alerts. Confirm or clear the underlying transaction to close a case.</div>
+    </div>
+    <div class="d-flex gap-8 flex-wrap align-center">
+      <select class="form-select" id="severityFilter" style="width:140px;font-size:12px">
+        <option value="">All severities</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+      </select>
+      <div class="segmented" id="statusTabs">
+        <button type="button" data-status="all" class="active">All</button>
+        <button type="button" data-status="open">Open</button>
+        <button type="button" data-status="acknowledged">Acknowledged</button>
+        <button type="button" data-status="resolved">Resolved</button>
+      </div>
+    </div>
+  </div>
+  <div id="alertCards">
+    <div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span> Loading alerts…</div>
+  </div>
+  <div class="pagination-bar">
+    <span id="alertPageInfo">—</span>
+    <div class="pagination-btns" id="alertPagination"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

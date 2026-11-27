@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header" style="margin-top:-4px">
+  <div>
+    <div class="d-flex align-center gap-8">
+      <span class="badge badge-review"><i class="bi bi-graph-up-arrow"></i> Portfolio intelligence</span>
+      <span class="tiny text-muted" id="analyticsUpdated">—</span>
+    </div>
+  </div>
+  <div class="page-actions">
+    <div class="segmented" id="periodTabs">
+      <button type="button" data-days="7">7 days</button>
+      <button type="button" data-days="30" class="active">30 days</button>
+      <button type="button" data-days="90">90 days</button>
+    </div>
+    <button class="btn btn-outline btn-sm" id="refreshAnalytics"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Scored volume</span><span class="kpi-icon"><i class="bi bi-receipt"></i></span></div>
+    <div class="kpi-value" id="anTotal">—</div>
+    <div class="kpi-foot"><span id="anAmount" class="fw-700">—</span><span>total value</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Predicted frauds</span><span class="kpi-icon red"><i class="bi bi-shield-exclamation"></i></span></div>
+    <div class="kpi-value" id="anFraud">—</div>
+    <div class="kpi-foot"><span class="trend down" id="anRate">—</span><span>of scored volume</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Fraud exposure</span><span class="kpi-icon amber"><i class="bi bi-currency-rupee"></i></span></div>
+    <div class="kpi-value" id="anFraudAmount">—</div>
+    <div class="kpi-foot">Predicted fraudulent value</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-top"><span class="kpi-label">Confirmed frauds</span><span class="kpi-icon green"><i class="bi bi-patch-check"></i></span></div>
+    <div class="kpi-value" id="anConfirmed">—</div>
+    <div class="kpi-foot"><span id="anPending">—</span><span>awaiting analyst review</span></div>
+  </div>
+</div>
+
+<div class="grid grid-8-4 mb-16">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Daily payment volume</div><div class="card-sub">Genuine vs. predicted fraud</div></div>
+    </div>
+    <div class="card-body"><div class="chart-wrap chart-300"><canvas id="anVolume"></canvas></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Fraud by payment type</div><div class="card-sub">Share of predicted frauds</div></div></div>
+    <div class="card-body">
+      <div class="chart-wrap chart-260"><canvas id="anTypes"></canvas></div>
+      <div class="divider"></div>
+      <div id="typeLegend" class="small"></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-2 mb-16">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Value processed</div><div class="card-sub">Daily total vs. fraudulent amount</div></div></div>
+    <div class="card-body"><div class="chart-wrap chart-260"><canvas id="anAmounts"></canvas></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Risk score distribution</div><div class="card-sub">All scored transactions by risk band</div></div></div>
+    <div class="card-body"><div class="chart-wrap chart-260"><canvas id="anRisk"></canvas></div></div>
+  </div>
+</div>
+
+<div class="grid grid-8-4">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Monthly trend</div><div class="card-sub">Rolling 12-month view</div></div></div>
+    <div class="card-body"><div class="chart-wrap chart-260"><canvas id="anMonthly"></canvas></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Typology summary</div><div class="card-sub">Detection by channel</div></div></div>
+    <div class="table-responsive" style="margin-top:10px">
+      <table class="table">
+        <thead><tr><th>Type</th><th>Txns</th><th>Frauds</th><th>Rate</th></tr></thead>
+        <tbody id="typeTable"><tr><td colspan="4"><div class="spinner-wrap"><span class="spinner-border spinner-border-sm"></span></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/js/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

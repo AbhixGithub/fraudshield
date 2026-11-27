@@ -1,0 +1,23 @@
+{
+  "logistic_regression": {
+    "classifier__C": 0.1
+  },
+  "decision_tree": {
+    "classifier__min_samples_leaf": 100,
+    "classifier__max_depth": 20,
+    "classifier__criterion": "gini"
+  },
+  "random_forest": {
+    "classifier__min_samples_leaf": 3,
+    "classifier__max_features": "sqrt",
+    "classifier__max_depth": 12
+  },
+  "xgboost": {
+    "classifier__subsample": 1.0,
+    "classifier__reg_lambda": 1.0,
+    "classifier__min_child_weight": 5,
+    "classifier__max_depth": 8,
+    "classifier__learning_rate": 0.05,
+    "classifier__colsample_bytree": 1.0
+  }
+}
