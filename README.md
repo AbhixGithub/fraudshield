@@ -403,6 +403,15 @@ enforced. See [docs/SECURITY.md](docs/SECURITY.md) for the threat model and depl
 - **Not for real-money decisions.** Do not use this project to block payments, deny service, or make
   adverse-action decisions without legal, compliance and model-risk review.
 
+## License
+
+Copyright © 2026 Abhishek Prasad. **All rights reserved.**
+
+This project is proprietary. No permission is granted to use, copy, modify, or distribute the code,
+model artifacts, documentation, or assets without prior written permission. See [LICENSE](LICENSE).
+
+Third-party libraries and the PaySim dataset remain under their respective licenses.
+
 ## Documentation
 
 - [Project structure](docs/PROJECT_STRUCTURE.md)
